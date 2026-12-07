@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>VETILLE — A Story Yet To Be Told</title>
+  <meta name="description" content="VETILLE, magazine culturel indépendant.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +33,7 @@
       grid-template-columns: 65% 35%;
     }
 
-    /* LEFT SIDE */
+    /* PARTIE GAUCHE */
 
     .intro {
       position: relative;
@@ -53,9 +55,10 @@
     }
 
     .small-logo {
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      letter-spacing: -2px;
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      display: block;
     }
 
     nav {
@@ -69,6 +72,11 @@
       text-decoration: none;
       font-size: 10px;
       letter-spacing: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
     }
 
     .center {
@@ -77,11 +85,10 @@
     }
 
     .logo {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(75px, 10vw, 150px);
-      letter-spacing: -9px;
-      font-weight: 400;
-      line-height: 1;
+      display: block;
+      width: min(85%, 680px);
+      height: auto;
+      margin: 0 auto;
     }
 
     .tagline {
@@ -115,7 +122,7 @@
       letter-spacing: 2px;
     }
 
-    /* RIGHT SIDE : IMAGE STRIP */
+    /* PARTIE DROITE : PHOTOGRAPHIES */
 
     .gallery {
       height: 100vh;
@@ -128,7 +135,15 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      animation: scrollImages 35s linear infinite;
+      animation: scrollImages 40s linear infinite;
+      will-change: transform;
+    }
+
+    .image-set {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .image-track img {
@@ -138,14 +153,21 @@
       display: block;
     }
 
+    .gallery:hover .image-track {
+      animation-play-state: paused;
+    }
+
     @keyframes scrollImages {
       from {
         transform: translateY(0);
       }
+
       to {
-        transform: translateY(-50%);
+        transform: translateY(calc(-50% - 3px));
       }
     }
+
+    /* VERSION MOBILE */
 
     @media (max-width: 700px) {
       body {
@@ -170,6 +192,11 @@
         top: 25px;
       }
 
+      .small-logo {
+        width: 32px;
+        height: 32px;
+      }
+
       nav {
         gap: 12px;
       }
@@ -180,8 +207,7 @@
       }
 
       .logo {
-        font-size: 19vw;
-        letter-spacing: -5px;
+        width: 90%;
       }
 
       .tagline {
@@ -216,26 +242,42 @@
 </head>
 
 <body>
+
   <main class="page">
 
     <section class="intro">
 
       <header>
-        <div class="small-logo">VETILLE</div>
+
+        <img
+          class="small-logo"
+          src="vetille-monogram.svg"
+          alt="Monogramme VETILLE"
+        >
 
         <nav>
           <a href="#">MAGAZINE</a>
           <a href="#">RUBRIQUES</a>
           <a href="#">ÉQUIPE</a>
-          <a href="https://www.instagram.com/" target="_blank">IG</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">IG</a>
         </nav>
+
       </header>
 
       <div class="center">
-        <h1 class="logo">VETILLE</h1>
+
+        <img
+          class="logo"
+          src="vetille-logo.svg"
+          alt="VETILLE"
+        >
+
         <p class="tagline">A STORY YET TO BE TOLD.</p>
+
         <div class="separator"></div>
+
         <p class="coming">COMING SOON</p>
+
       </div>
 
       <footer>
@@ -246,25 +288,42 @@
     </section>
 
     <section class="gallery">
+
       <div class="image-track">
 
-        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="Paris">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Mode">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Paysage">
-        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="Mode">
+        <div class="image-set">
 
-        <!-- Duplicate images for seamless scrolling -->
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="Paris">
 
-        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="Paris">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Mode">
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Paysage">
-        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="Mode">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="Mode">
+
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="Paysage">
+
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="Art">
+
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="Mode">
+
+        </div>
+
+        <div class="image-set" aria-hidden="true">
+
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1000" alt="">
+
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000" alt="">
+
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000" alt="">
+
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1000" alt="">
+
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000" alt="">
+
+        </div>
 
       </div>
+
     </section>
 
   </main>
+
 </body>
 </html>
